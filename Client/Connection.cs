@@ -35,7 +35,7 @@ public sealed class Connection : IDisposable
             {
                 tcp.Dispose();
                 if (attempt == 0)
-                    Process.Start(new ProcessStartInfo(serverPath) { UseShellExecute = true, WindowStyle = ProcessWindowStyle.Minimized });
+                    Process.Start(new ProcessStartInfo(serverPath, "--local") { UseShellExecute = false, CreateNoWindow = true });
                 await Task.Delay(350, timeout.Token);
             }
         }

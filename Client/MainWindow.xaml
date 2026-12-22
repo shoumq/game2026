@@ -74,7 +74,8 @@
        <local:Token Width="40" HorizontalAlignment="Left"/>
        <local:Token Grid.Column="2" Width="40" HorizontalAlignment="Right" Side="2"/>
       </Grid>
-      <local:PlayField x:Name="Field" Grid.Row="1" Width="540" Height="468" HorizontalAlignment="Center"/>
+      <local:PlayField x:Name="Field" Grid.Row="1" Width="540" Height="468" HorizontalAlignment="Center"
+       AutomationProperties.Name="Игровое поле. Выберите столбец клавишами от 1 до 7."/>
       <DockPanel Grid.Row="2">
        <Button Content="В лобби" Click="Leave" VerticalAlignment="Center" DockPanel.Dock="Left"/>
        <Button x:Name="Again" Content="Реванш" Background="{StaticResource Gold}" Click="Rematch" VerticalAlignment="Center" DockPanel.Dock="Right"/>

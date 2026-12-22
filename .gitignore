@@ -4,5 +4,6 @@ obj/
 data/
 dist/
 *.user
+*_wpftmp.csproj
 *.zip
 *.log

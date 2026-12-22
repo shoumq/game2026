@@ -73,6 +73,7 @@ public sealed class Host : IDisposable
     private readonly Socket udp = new(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
     private readonly Lobby lobby;
     private readonly SemaphoreSlim slots = new(96);
+    public bool Idle => slots.CurrentCount == 96;
     public IPEndPoint Address => (IPEndPoint)tcp.LocalEndPoint!;
 
     public Host(IPAddress ip, int port, string directory)
