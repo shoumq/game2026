@@ -18,7 +18,7 @@ public record Score(string Name, int Wins, int Losses, int Draws, int BotWins, i
 
 public record Listing(int Id, string Red, string? Yellow, int Viewers, string Status);
 public record Match(Listing Info, int[] Cells, int Turn, int Last, int[] Line, int Moves,
-    int Winner, string? Result, int Seat, string[] Ready);
+    int Winner, string? Result, int Seat, string[] Ready, bool Closed);
 public record Chat(string Name, string Text);
 public record Packet(string Type, string? Text = null, Score? Me = null, Score[]? Top = null,
     Listing[]? Rooms = null, Match? Game = null, Chat[]? Messages = null, int Online = 0);
