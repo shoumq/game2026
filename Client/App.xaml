@@ -1,0 +1,70 @@
+<Application x:Class="Four.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="MainWindow.xaml">
+ <Application.Resources>
+  <SolidColorBrush x:Key="Ink" Color="#211F40"/>
+  <SolidColorBrush x:Key="Muted" Color="#645F78"/>
+  <SolidColorBrush x:Key="Gold" Color="#FFCE43"/>
+  <SolidColorBrush x:Key="Blue" Color="#4B46DB"/>
+  <FontFamily x:Key="TitleFont">pack://application:,,,/Fonts/#Russo One</FontFamily>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+   <Setter Property="Background" Value="#FFFEFA"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Ink}"/>
+   <Setter Property="BorderThickness" Value="2"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="16,8"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Grid>
+       <Border CornerRadius="12" Background="{TemplateBinding BorderBrush}" Margin="0,3,0,0"/>
+       <Border x:Name="Face" CornerRadius="12" Margin="0,0,0,3" Background="{TemplateBinding Background}"
+        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+       </Border>
+       <Border x:Name="Glow" CornerRadius="10" Margin="3,3,3,6" IsHitTestVisible="False"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Glow" Property="Background" Value="#14222060"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Margin" Value="0,3,0,0"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Glow" Property="BorderBrush" Value="#817CF1"/><Setter TargetName="Glow" Property="BorderThickness" Value="2"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.55"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Padding" Value="14,11"/>
+   <Setter Property="Background" Value="#FFFEFA"/>
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="SelectionBrush" Value="{StaticResource Blue}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="TextBox">
+      <Border x:Name="Field" CornerRadius="11" BorderThickness="2" BorderBrush="#BBB6C4" Background="{TemplateBinding Background}">
+       <ScrollViewer x:Name="PART_ContentHost"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="{StaticResource Blue}"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Panel" TargetType="Border">
+   <Setter Property="Background" Value="#FFFEFA"/>
+   <Setter Property="CornerRadius" Value="18"/>
+   <Setter Property="BorderThickness" Value="2"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Ink}"/>
+  </Style>
+  <Style x:Key="Flat" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Padding" Value="11,8"/>
+  </Style>
+ </Application.Resources>
+</Application>
