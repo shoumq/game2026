@@ -25,18 +25,23 @@ public sealed class Connection : IDisposable
         var ip = (await Dns.GetHostAddressesAsync(parts[0], AddressFamily.InterNetwork, timeout.Token)).FirstOrDefault()
             ?? throw new FormatException();
         var endpoint = new IPEndPoint(ip, port);
-        string serverPath = Path.Combine(AppContext.BaseDirectory, "Server", "Four.Server.exe");
+        string executable = OperatingSystem.IsWindows() ? "Four.Server.exe" : "Four.Server";
+        string serverPath = Path.Combine(AppContext.BaseDirectory, "Server", executable);
+        if (!File.Exists(serverPath)) serverPath = Path.Combine(AppContext.BaseDirectory, executable);
         bool launch = ip.Equals(IPAddress.Loopback) && port == Wire.Port && File.Exists(serverPath);
         for (int attempt = 0; ; attempt++)
         {
             tcp = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
             try { await tcp.ConnectAsync(endpoint, timeout.Token); break; }
-            catch (SocketException e) when (e.SocketErrorCode == SocketError.ConnectionRefused && launch && attempt < 3)
+            catch (SocketException e) when (e.SocketErrorCode == SocketError.ConnectionRefused && launch && attempt < 16)
             {
                 tcp.Dispose();
                 if (attempt == 0)
-                    Process.Start(new ProcessStartInfo(serverPath, "--local") { UseShellExecute = false, CreateNoWindow = true });
-                await Task.Delay(350, timeout.Token);
+                    Process.Start(new ProcessStartInfo(serverPath, "--local")
+                    {
+                        UseShellExecute = false, CreateNoWindow = true
+                    })?.Dispose();
+                await Task.Delay(250, timeout.Token);
             }
         }
         var hello = await Wire.Read<Packet>(tcp, timeout.Token);
@@ -51,11 +56,51 @@ public sealed class Connection : IDisposable
         _ = PingLoop(endpoint);
     }
 
-    private static ECDsaCng LoadIdentity()
+    private static ECDsa LoadIdentity()
     {
-        const string name = "FourGame-1";
-        using var key = CngKey.Exists(name) ? CngKey.Open(name) : CngKey.Create(CngAlgorithm.ECDsaP256, name);
-        return new ECDsaCng(key);
+        if (OperatingSystem.IsWindows())
+        {
+            const string name = "FourGame-1";
+            using var key = CngKey.Exists(name) ? CngKey.Open(name) : CngKey.Create(CngAlgorithm.ECDsaP256, name);
+            return new ECDsaCng(key);
+        }
+
+        string directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FourGame");
+        Directory.CreateDirectory(directory, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        string path = Path.Combine(directory, "identity.pk8");
+        if (!File.Exists(path))
+        {
+            // Publish a complete key atomically, even when two clients start together.
+            using var identity = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+            string temp = path + "." + Guid.NewGuid().ToString("N");
+            byte[] data = identity.ExportPkcs8PrivateKey();
+            try
+            {
+                using (var stream = new FileStream(temp, new FileStreamOptions
+                {
+                    Mode = FileMode.CreateNew, Access = FileAccess.Write,
+                    UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite
+                }))
+                    stream.Write(data);
+                try { File.Move(temp, path); }
+                catch (IOException) when (File.Exists(path)) { }
+            }
+            finally
+            {
+                CryptographicOperations.ZeroMemory(data);
+                File.Delete(temp);
+            }
+        }
+
+        byte[] bytes = File.ReadAllBytes(path);
+        var signer = ECDsa.Create();
+        try
+        {
+            signer.ImportPkcs8PrivateKey(bytes, out _);
+            return signer;
+        }
+        catch { signer.Dispose(); throw; }
+        finally { CryptographicOperations.ZeroMemory(bytes); }
     }
 
     public async Task Send(Command cmd)

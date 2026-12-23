@@ -7,6 +7,9 @@ try
     int port = args.Length > 0 && !automatic ? int.Parse(args[0]) : Wire.Port;
     var ip = args.Length > 1 ? IPAddress.Parse(args[1]) : IPAddress.Loopback;
     string folder = args.Length > 2 ? args[2] : Path.Combine(AppContext.BaseDirectory, "data");
+    // A macOS application bundle can be read-only and must stay unchanged.
+    if (automatic && OperatingSystem.IsMacOS())
+        folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FourGame", "data");
     Directory.CreateDirectory(folder);
     using var instance = new FileStream(Path.Combine(folder, "server.lock"), FileMode.OpenOrCreate,
         FileAccess.ReadWrite, FileShare.None);

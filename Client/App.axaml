@@ -1,0 +1,96 @@
+<Application x:Class="Four.App" xmlns="https://github.com/avaloniaui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Name="Четыре в ряд" RequestedThemeVariant="Light">
+ <Application.Resources>
+  <SolidColorBrush x:Key="Ink" Color="#1D1C43"/>
+  <SolidColorBrush x:Key="Muted" Color="#645F78"/>
+  <SolidColorBrush x:Key="Gold" Color="#FFD34A"/>
+  <SolidColorBrush x:Key="Blue" Color="#453BE1"/>
+  <FontFamily x:Key="TitleFont">avares://Four.Client/Fonts#Russo One</FontFamily>
+ </Application.Resources>
+ <Application.Styles>
+  <FluentTheme/>
+  <Style Selector="TextBlock.title">
+   <Setter Property="FontFamily" Value="{StaticResource TitleFont}"/>
+  </Style>
+  <Style Selector="Path.icon">
+   <Setter Property="Width" Value="24"/>
+   <Setter Property="Height" Value="24"/>
+   <Setter Property="Stroke" Value="{StaticResource Ink}"/>
+   <Setter Property="StrokeThickness" Value="2.1"/>
+   <Setter Property="StrokeLineCap" Value="Round"/>
+   <Setter Property="StrokeJoin" Value="Round"/>
+   <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Button">
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+   <Setter Property="Background" Value="#FFFEFA"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Ink}"/>
+   <Setter Property="BorderThickness" Value="2"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="16"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="HorizontalAlignment" Value="Stretch"/>
+   <Setter Property="Padding" Value="16,8"/>
+   <Setter Property="Template">
+    <ControlTemplate>
+     <Grid>
+      <Border CornerRadius="12" Background="{TemplateBinding BorderBrush}" Margin="0,3,0,0"/>
+      <Border x:Name="Face" CornerRadius="12" Margin="0,0,0,3" Background="{TemplateBinding Background}"
+       BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+       <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+        VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{TemplateBinding Foreground}"/>
+      </Border>
+      <Border x:Name="Glow" CornerRadius="10" Margin="3,3,3,6" IsHitTestVisible="False"/>
+     </Grid>
+    </ControlTemplate>
+   </Setter>
+  </Style>
+  <Style Selector="Button:pointerover /template/ Border#Glow">
+   <Setter Property="Background" Value="#14222060"/>
+  </Style>
+  <Style Selector="Button:pressed /template/ Border#Face">
+   <Setter Property="Margin" Value="0,3,0,0"/>
+  </Style>
+  <Style Selector="Button:focus-visible /template/ Border#Glow">
+   <Setter Property="BorderBrush" Value="#817CF1"/>
+   <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+  <Style Selector="Button:disabled">
+   <Setter Property="Opacity" Value="0.55"/>
+  </Style>
+  <Style Selector="TextBox">
+   <Setter Property="Padding" Value="14,11"/>
+   <Setter Property="FontSize" Value="16"/>
+   <Setter Property="Background" Value="#FFFEFA"/>
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="SelectionBrush" Value="#504B46DB"/>
+   <Setter Property="CornerRadius" Value="11"/>
+   <Setter Property="BorderBrush" Value="#BBB6C4"/>
+   <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+  <Style Selector="TextBox.entry">
+   <Setter Property="Padding" Value="50,10,12,10"/>
+   <Setter Property="Height" Value="54"/>
+   <Setter Property="FontSize" Value="18"/>
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Ink}"/>
+  </Style>
+  <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+   <Setter Property="BorderBrush" Value="{StaticResource Blue}"/>
+   <Setter Property="BoxShadow" Value="0 0 0 3 #25453BE1"/>
+  </Style>
+  <Style Selector="Border.panel">
+   <Setter Property="Background" Value="#FFFEFA"/>
+   <Setter Property="CornerRadius" Value="18"/>
+   <Setter Property="BorderThickness" Value="2"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Ink}"/>
+  </Style>
+  <Style Selector="Button.flat">
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Padding" Value="9,8"/>
+  </Style>
+ </Application.Styles>
+</Application>

@@ -1,14 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWPF>true</UseWPF>
     <ApplicationIcon>Four.ico</ApplicationIcon>
     <OutputType>WinExe</OutputType>
     <AssemblyName>Four.Client</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Fonts/*.ttf" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <AvaloniaResource Include="Fonts/*.ttf;Four.ico" />
     <None Update="Fonts/OFL.txt" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../Core/Core.csproj" />
+    <!-- dotnet run copies the server apphost and its dependencies beside the client.
+         Release packages publish a standalone server in the Server subdirectory. -->
+    <ProjectReference Include="../Server/Server.csproj" Condition="'$(RuntimeIdentifier)' == ''" />
   </ItemGroup>
 </Project>
